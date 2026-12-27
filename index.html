@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="西能登あかりをモチーフにした、金属の手足を持つアンドロイドの3Dモデル。動きを選んでiPhoneのAR Quick Lookで撮影できます。">
+<title>Akari AR｜西能登あかり</title>
+<link rel="icon" href="mark.svg?v=5">
+<link rel="stylesheet" href="site.css?v=5">
+</head>
+<body>
+<header>
+ <div class="brand" aria-label="Akari AR"><img width="37" height="36" src="mark.svg?v=5" alt=""><span class="name"><em>A</em>kar<em>i</em></span> <span class="arlabel">AR</span></div>
+ <button type="button" id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6q-1.5.8-1.5 2.4M12 17h.01"/></svg>撮影ガイド</button>
+</header>
+<main>
+ <section class="stage" aria-label="西能登あかりの動きの見本">
+  <div class="photo"><img src="reel.webp?v=5" id="hero" alt="黒い帽子とボーダーのワンピースを身に着けた西能登あかり。首元には桜貝柄のスカーフ、胸にはあかりのブローチ。" fetchpriority="high"></div>
+  <video id="demo" playsinline muted disablepictureinpicture preload="none" aria-label="選んだ動きの見本"></video>
+  <div class="nametag"><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>志賀町 <span>/</span> 西能登あかり</div>
+  <button type="button" id="play" aria-label="動きの見本を再生">
+   <span class="controls"><span class="circle">
+     <svg viewBox="0 0 24 24"><path d="M7 4.5c0-1.2 1.1-1.7 2.2-1.1l12 7.4c.9.6.9 1.8 0 2.4l-12 7.4C8.1 21.2 7 20.7 7 19.5z"/></svg>
+     <svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+    </span><span id="watch">動きを再生</span><span class="line"><i></i></span><span id="clock">0:18</span></span>
+  </button>
+  <button type="button" id="inspect" aria-label="モデルの細部を見る" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="10.3" cy="10.3" r="6.9"/><path d="m15.4 15.4 5.5 5.5M7.4 10.3h5.8m-2.9-2.9v5.8"/></svg>細部を見る</button>
+  <input id="seek" type="range" min="0" max="18" step="0.01" value="0" aria-label="見本の再生位置" hidden>
+ </section>
+ <section class="panel" aria-labelledby="choose">
+  <div class="head"><h1 id="choose">動きを選ぶ</h1><button type="button" id="repeat" role="switch" aria-checked="false" aria-label="繰り返し" aria-describedby="hint"><svg viewBox="0 0 24 24"><path d="M3 11V7h16m-4-4 4 4-4 4m6 2v4H5m4 4-4-4 4-4"/></svg>繰り返し <span class="switch" aria-hidden="true"></span><b id="loopState">OFF</b></button></div>
+  <div id="motions" role="group" aria-label="モーション">
+    <button type="button" class="feature" data-key="reel" data-sec="18" data-kb="2.47" aria-pressed="true">
+     <svg viewBox="0 0 32 32"><path d="M4 12h24v13a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM4 12l-1-5 23-4.5L27 8zM9 6l4 4m4-5.4 4 4"/><path d="m14 17 5 3-5 3z" fill="currentColor"/></svg>
+     <span><strong>おまかせリール</strong><small>手振り → トーク → 右を案内 → お辞儀</small></span>
+     <b>18秒</b>
+    </button>
+    <button type="button" data-key="hello" data-sec="5" data-kb="2.07" aria-pressed="false"><img alt="" src="hello.webp?v=5"><span><strong>手を振る</strong><b>5秒</b></span></button>
+    <button type="button" data-key="talk" data-sec="8" data-kb="2.17" aria-pressed="false"><img alt="" src="talk.webp?v=5"><span><strong>トーク</strong><b>8秒</b></span></button>
+    <button type="button" data-key="bow" data-sec="5" data-kb="2.07" aria-pressed="false"><img alt="" src="bow.webp?v=5"><span><strong>お辞儀</strong><b>5秒</b></span></button>
+    <button type="button" data-key="left" data-sec="6" data-kb="2.10" aria-pressed="false"><img alt="" src="left.webp?v=5"><span><strong>左を案内</strong><b>6秒</b></span></button>
+    <button type="button" data-key="right" data-sec="6" data-kb="2.10" aria-pressed="false"><img alt="" src="right.webp?v=5"><span><strong>右を案内</strong><b>6秒</b></span></button>
+    <button type="button" data-key="idle" data-sec="8" data-kb="2.17" aria-pressed="false"><img alt="" src="idle.webp?v=5"><span><strong>待機</strong><b>8秒</b></span></button>
+    <button type="button" data-key="walk" data-sec="6" data-kb="2.11" aria-pressed="false"><img alt="" src="walk.webp?v=5"><span><strong>歩く</strong><b>6秒</b></span></button>
+    <button type="button" data-key="welcome" data-sec="5" data-kb="2.07" aria-pressed="false"><img alt="" src="welcome.webp?v=5"><span><strong>両手で歓迎</strong><b>5秒</b></span></button>
+    <button type="button" data-key="clap" data-sec="5" data-kb="2.07" aria-pressed="false"><img alt="" src="clap.webp?v=5"><span><strong>拍手</strong><b>5秒</b></span></button>
+  </div>
+  <div class="launch">
+   <a id="ar" href="akari-reel.usdz?v=5" rel="ar" aria-label="ARで開く"><img src="cube.svg" alt="ARで開く" width="25" height="25"></a>
+   <p id="hint" aria-live="polite">iPhoneのSafariで開くと床や地面に置けます。</p>
+   <a id="save" download="akari-reel.usdz" href="akari-reel.usdz?v=5"><svg viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></svg>USDZを保存<span id="kb">2.47 MB</span></a>
+   <p id="notice" role="status" hidden></p>
+  </div>
+ </section>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle">
+ <div class="row"><h2 id="detailTitle">西能登あかり</h2><button type="button" id="dismiss" aria-label="閉じる" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <img id="closeup" width="780" height="975" alt=""/>
+ <div class="choices" role="group" aria-label="拡大する部分">
+  <button type="button" data-view="portrait" aria-pressed="true">顔と首元</button>
+  <button type="button" data-view="brooch" aria-pressed="false">ブローチ</button>
+  <button type="button" data-view="hands" aria-pressed="false">手元</button>
+  <button type="button" data-view="shoes" aria-pressed="false">足元</button>
+  <button type="button" data-view="heels" aria-pressed="false">つま先</button>
+ </div>
+ <p role="status" id="caption"></p>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <div class="row"><h2 id="guideTitle">iPhoneで撮影する</h2><button type="button" aria-label="閉じる" id="close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <ol>
+  <li><strong>Safariで動きを選ぶ</strong><p>動きと繰り返しを選び、「ARで開く」をタップします。切り替えるときはビューアを閉じて選び直します。</p></li>
+  <li><strong>「AR」で地面を映す</strong><p>明るく模様のある床や地面にカメラを向け、ゆっくり左右に動かします。あかりが現れたら、ドラッグで移動、2本指で大きさや向きを調整します。</p></li>
+  <li><strong>白いシャッターを長押し</strong><p>指を離すと録画が終わり、「写真」に保存されます。再生バーが表示される場合は、先頭に戻してから撮影できます。</p></li>
+ </ol>
+ <aside><strong>繰り返しと歩く距離</strong><p>オフでは動作後に静止します。「歩く」は標準サイズで約1.2m前進します。オンではその場で歩きます。おまかせリールをオンにした場合、ARでは18秒の動きを3回続けて再生します。</p></aside>
+ <aside><strong>ARが開かないとき</strong><p>「USDZを保存」から「ファイル」に保存し、そのファイルをタップしてください。録画ボタンが表示されない場合はコントロールセンターの「画面収録」をお使いください。</p></aside>
+ <p class="fine">見本は海辺に合成した映像です。話す場面では口が動きます。音声は入っていません。</p>
+</dialog>
+<script src="site.js?v=5"></script>
+</body>
+</html>
